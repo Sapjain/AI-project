@@ -12,13 +12,19 @@ pip install -r requirements.txt
 
 ## Get the data
 
-Run `python scripts/prepare_imdb.py` to download and prepare the IMDB Large Movie Review Dataset. The generated full dataset is kept out of Git.
+The dataset files are generated locally and are not committed to this repository. Run this command to download the IMDB Large Movie Review Dataset and create the 2,000-review sample used by the quick-start workflow and tests:
+
+```bash
+python scripts/prepare_imdb.py --sample 2000
+```
 
 ## Train and evaluate
 
 ```bash
-python main.py train --data data/imdb_reviews.csv
+python main.py train --data data/imdb_sample.csv
 ```
+
+For training on the complete dataset, use `python main.py train --data data/imdb_reviews.csv`.
 
 ## Predict
 
@@ -32,7 +38,7 @@ python main.py predict "A brilliant, moving film with superb acting" "Dull and f
 python app.py
 ```
 
-Open http://127.0.0.1:8000.
+Open http://127.0.0.1:8000. On first start, the app trains a model using `data/imdb_reviews.csv` if available, otherwise `data/imdb_sample.csv`; generate the sample first if neither dataset exists.
 
 ## Tests
 
@@ -47,6 +53,7 @@ pytest
 - `src/` — data loading and model implementation
 - `scripts/` — dataset preparation
 - `tests/` — unit tests
+- `Dockerfile` — container build and run setup
 
 ## Limitations
 
